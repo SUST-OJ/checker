@@ -1,0 +1,10 @@
+# binaries
+*
+!*.*
+!*/
+
+# editor files
+.vscode
+
+# test cases
+*.txt
