@@ -1,6 +1,6 @@
 // Default checker to match lines with answer
 // Spaces other than the leading and trailing ones matter
-// Accept a 3rd argument to determine if trailing and leading spaces are ignored or not
+// Accept a 4th argument to determine if trailing and leading spaces are ignored or not
 // 0 means ignore, 1 means doesn't
 // Empty lines are skipped
 
@@ -13,7 +13,7 @@ int main(int argc, char* argv[])
     init_checker(argc, argv);
 
     bool strip = true;
-    if (argc >= 4 && std::string(argv[3]) == "1") strip = false;
+    if (argc > 4 && std::string(argv[4]) == "1") strip = false;
 
     std::vector<std::string> lines_ans = get_lines(ansf, strip);
     std::vector<std::string> lines_out = get_lines(outf, strip);

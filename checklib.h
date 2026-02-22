@@ -23,11 +23,12 @@ enum Verdict : int {
 
 // Definitions
 // =====================================================
-// Input streams for answer and output of submission
+// Input streams for answer, output and input of submission
 // Must be used after calling init_checker()
-std::ifstream ansf, outf;
+std::ifstream ansf, outf, inpf;
 
-// Initializes the checker and opens the input streams from ans and output file
+// Initializes the checker and opens the input streams from ans, input and output files
+// Program is run as ./checker output.txt ans.txt input.txt <options>
 void init_checker(int argc, char* argv[]);
 
 // Extracts the lines from a file into vector<string>
@@ -52,9 +53,10 @@ void init_checker(int argc, char* argv[])
     
     outf.open(argv[1]);
     ansf.open(argv[2]);
+    inpf.open(argv[3]);
 
-    if (!ansf.is_open() || !outf.is_open())
-        quit(ERROR, "Error: Can't open answer or output file");
+    if (!ansf.is_open() || !outf.is_open() || !inpf.is_open())
+        quit(ERROR, "Error: Can't open answer, input and output files");
 }
 
 void trim(std::string& s)

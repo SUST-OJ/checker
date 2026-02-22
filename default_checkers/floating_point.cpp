@@ -1,6 +1,6 @@
 // Checker for comparing floating point values
 // Every word is considered as a long double
-// Takes 3rd argument exp, default is 9
+// Takes 4th argument exp, default is 9
 // Tolerance for floating comparison is 1e-exp (both absolute + relative)
 
 #include "checklib.h"
@@ -55,13 +55,13 @@ int main(int argc, char* argv[])
 {
     init_checker(argc, argv);
 
-    if (argc > 3)
+    if (argc > 4)
     {
-        int exp = parse_exp(std::string(argv[3]));
+        int exp = parse_exp(std::string(argv[4]));
         
         if (exp == -1)
         {
-            quit(ERROR, "Invalid exponent value {}", argv[3]);
+            quit(ERROR, "Invalid exponent value {}", argv[4]);
         }
 
         eps = std::pow(10, -exp);
