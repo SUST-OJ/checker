@@ -27,23 +27,6 @@ int parse_exp(std::string s)
     return exp;
 }
 
-// Parse floating values from s and save in x
-// returns false on invalid string
-bool parse_ld(const std::string& s, long double& x)
-{
-    char* end;
-    errno = 0;
-    x = strtold(s.c_str(), &end);
-
-    if (end == s.c_str() || *end != '\0') return false;
-
-    if (errno == ERANGE) return false;
-
-    if (!std::isfinite(x)) return false;
-
-    return true;
-}
-
 bool comp_float(const long double& x, const long double& y)
 {
     long double del = std::abs(x - y);
@@ -67,27 +50,16 @@ int main(int argc, char* argv[])
         eps = std::pow(10, -exp);
     }
 
-    std::string ans, out;
+    long double ans, out;
     int token = 1;
-    while (ansf >> ans)
+    while (read_float(ans, ansf))
     {
-        if (!(outf >> out))
-        {
-            quit(WA, "Output doesn't match on token {}", token);
-        }
-
-        long double ans_val, out_val;
-        if (!parse_ld(ans, ans_val))
-        {
-            quit(ERROR, "Invalid float value on token {} in ans", token);
-        }
-
-        if (!parse_ld(out, out_val))
+        if (!read_float(out, outf))
         {
             quit(WA, "Invalid output on token {}", token);
         }
 
-        if (!comp_float(ans_val, out_val))
+        if (!comp_float(ans, out))
         {
             quit(WA, "Expected {} but found {} on token {}", ans, out, token);
         }
@@ -95,7 +67,13 @@ int main(int argc, char* argv[])
         ++token;
     }
 
-    if (outf >> out)
+    std::string s;
+    if (ansf >> s)
+    {
+        quit(ERROR, "Invalid floating point value in answer file on token {}", token);
+    }
+
+    if (outf >> s)
     {
         quit(WA, "Output doesn't match with the answers");
     }

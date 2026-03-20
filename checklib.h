@@ -11,6 +11,8 @@
 #include <vector>
 #include <string>
 #include <cctype>
+#include <climits>
+#include <cmath>
 
 
 // Verdicts
@@ -31,6 +33,11 @@ std::ifstream ansf, outf, inpf;
 // Program is run as ./checker output.txt ans.txt input.txt <options>
 void init_checker(int argc, char* argv[]);
 
+// Quit checker with a verdict and a message
+// Example: quit(WA, "Expected {}, found {} on line {}", expected, found, line);
+template<typename... Args>
+void quit(Verdict verdict, std::format_string<Args...> fmt, Args&&... args);
+
 // Extracts the lines from a file into vector<string>
 // inpf: input stream to read files from
 // strip: ignore leading/trailing spaces or not
@@ -39,10 +46,27 @@ std::vector<std::string> get_lines(std::ifstream& inpf, bool strip = true);
 // Removes leading and trailing spaces of a string
 void trim(std::string& s);
 
-// Quit checker with a verdict and a message
-// Example: quit(WA, "Expected {}, found {} on line {}", expected, found, line);
-template<typename... Args>
-void quit(Verdict verdict, std::format_string<Args...> fmt, Args&&... args);
+// Reads integer value from given input stream
+// T: int or long long expected
+// x: the parsed value is assigned to it
+// stream: input stream, ansf, outf or inpf
+// mn(optional): minimum value for x
+// mx(optional): maximum value for x
+// Returns bool:
+// True if value is successfully read.
+// False if eof while reading or value isn't integer or value is not inside the given range[mn, mx]
+template<typename T>
+bool read_int(T& x, std::ifstream& stream, T mn = std::numeric_limits<T>::min(), T mx = std::numeric_limits<T>::max());
+
+// Reads floating point value from given input stream
+// T: float, double or long double expected
+// x: the parsed value is assigned to it
+// stream: input stream, ansf, outf or inpf
+// Returns bool:
+// True if value is successfully read.
+// False if eof while reading or value isn't a floating point number
+template<typename T>
+bool read_float(T& x, std::ifstream& stream);
 
 
 // Implementation
@@ -97,5 +121,43 @@ template<typename... Args>
     std::exit(verdict);
 }
 
+template<typename T>
+bool read_int(T& x, std::ifstream& stream, T mn, T mx)
+{
+    if (!(stream >> x))
+    {
+        if (!stream.eof())
+        {
+            stream.clear();
+        }
+
+        return false;
+    }
+
+    if (stream.peek() == '.')
+    {
+        return false;
+    }
+
+    return x >= mn && x <= mx;
+}
+
+template<typename T>
+bool read_float(T& x, std::ifstream& stream)
+{
+    if (!(stream >> x))
+    {
+        if (!stream.eof())
+        {
+            stream.clear();
+        }
+
+        return false;
+    }
+
+    if (!std::isfinite(x)) return false;
+
+    return true;
+}
 
 #endif

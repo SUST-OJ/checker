@@ -10,23 +10,13 @@ int main(int argc, char* argv[])
 {
     init_checker(argc, argv);
 
-    bool strip = true;
-    if (argc >= 4 && std::string(argv[3]) == "1") strip = false;
+    int x;
+    bool xr = read_int(x, outf);
+    int y;
+    bool yr = read_int(y, ansf, 0, 100);
 
-    std::vector<std::string> lines_ans = get_lines(ansf, strip);
-    std::vector<std::string> lines_out = get_lines(outf, strip);
-
-    if (lines_ans.size() != lines_out.size())
-        quit(WA, "Output doesn't match with the answers.");
-
-    for (size_t i = 0; i < lines_ans.size(); ++i)
-    {
-        if (lines_ans[i] != lines_out[i])
-        {
-            quit(WA, "Expected: {}\nFound: {}\non nonempty line {}.",
-                lines_ans[i], lines_out[i], i + 1);
-        }
-    }
-
-    quit(AC, "OK");
+    long double f;
+    bool fr = read_float(f, outf);
+    
+    quit(ERROR, "{} {} {}", x, y, fr);
 }

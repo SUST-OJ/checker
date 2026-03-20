@@ -1,3 +1,3 @@
 #!/bin/bash
 
-./tst ans.txt output.txt input.txt $@
+./tst output.txt ans.txt input.txt $@
