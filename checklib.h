@@ -73,7 +73,7 @@ bool read_float(T& x, std::ifstream& stream);
 // ======================================================
 void init_checker(int argc, char* argv[])
 {
-    if (argc < 3) quit(ERROR, "Error: not enough arguments provided");
+    if (argc < 4) quit(ERROR, "Error: not enough arguments provided");
     
     outf.open(argv[1]);
     ansf.open(argv[2]);

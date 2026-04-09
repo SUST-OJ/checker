@@ -17,6 +17,9 @@ void convert_to_upper(std::string& s)
 
 int main(int argc, char* argv[])
 {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(NULL);
+    
     init_checker(argc, argv);
 
     std::vector<std::string> lines_ans = get_lines(ansf);

@@ -36,6 +36,9 @@ bool comp_float(const long double& x, const long double& y)
 
 int main(int argc, char* argv[])
 {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(NULL);
+    
     init_checker(argc, argv);
 
     if (argc > 4)
